@@ -7,9 +7,6 @@ on:
   release:
     types: [created]
 
-permissions:
-  id-token: write
-
 jobs:
   build:
     # https://twitter.com/rmaximedev/status/1679926333982294017?t=FJLM0NsvPimRLyZOYnzHHw&s=35
@@ -19,17 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 26
       - run: chmod -R u+x .
       - run: npm ci
       - run: npm run build
       - name: 'Upload prepared files'
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: prepared-to-publish
           path: .
@@ -37,13 +33,16 @@ jobs:
   publish-npm:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 26
           registry-url: https://registry.npmjs.org/
       - name: 'Download files to publish'
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: prepared-to-publish
       - run: npm publish
