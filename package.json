@@ -42,6 +42,6 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "mobx": "^6"
+    "mobx": "^6 || ^7"
   }
 }
