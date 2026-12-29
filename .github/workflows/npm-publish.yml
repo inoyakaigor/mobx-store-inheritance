@@ -40,7 +40,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
-          registry-url: https://registry.npmjs.org/
       - name: 'Download files to publish'
         uses: actions/download-artifact@v4
         with:
@@ -49,5 +48,4 @@ jobs:
         run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version
       - run: npm publish
         env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
           NPM_CONFIG_PROVENANCE: true
